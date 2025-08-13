@@ -48,11 +48,25 @@ def entrar():
     if request.method == 'POST':
         nome = request.form.get('nome')
         senha = request.form.get('senha')
+        conexao = conectar_banco()
+        cursor = conexao.cursor(dictionary=True)
+        sql = f"select * from clientes"
+        cursor.execute(sql)
+        clientes = cursor.fetchall()
+        conexao.close()
+        for cliente in clientes:
 
+            if cliente['nome'] == nome:
+
+                if cliente['senha'] == senha:
+                    
+                    print(nome, 'entrou')
+                    return render_template('entrou.html', nome = nome, senha = senha)
+        return render_template('naoentrou.html')       
         
-
-        print(nome, 'entrou')
-        return render_template('entrou.html', nome = nome, senha = senha)
+@app.route('/produtos')
+def produtos():
+    return render_template('produtos.html')
 
 
 app.run(debug=True)

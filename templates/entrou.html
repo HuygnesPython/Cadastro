@@ -1,14 +1,7 @@
 {% extends 'base.html' %}
 {% block conteudo %}
 
-{% if senha == '2303'%}
-    <h1>Olá {{nome}}</h1>
-    <h1>Senha: {{senha}}</h1>
-{% else %}
-    <h1 style="background-color: red; padding: 100px; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;">NÃO AUTORIZADO</h1>
-{% endif %}
- 
-
-
+<h1>Olá {{nome}}</h1>
+<h1>Senha: {{senha}}</h1>
 
 {% endblock %}
